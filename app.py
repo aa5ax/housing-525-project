@@ -275,8 +275,12 @@ plt.xticks(rotation=45)
 plt.legend()
 plt.tight_layout()
 
+# Save the chart to be later imported to Excel (GITHUB APP) -- RUN THIS CODE AND COMMENT OUT THE WINDOWS OPTION IF YOU ARE ON COMPILING IT FOR GITHUB:
+chart_directory = select_file('Select a file in the folder where you want your chart to be saved')
+chart_directory = chart_directory.rsplit("/", 1)[0] + '/'
+
 # Save the chart to be later imported to Excel (Mac) -- RUN THIS CODE AND COMMENT OUT THE WINDOWS OPTION IF YOU ARE ON MAC:
-chart_directory = os.getcwd() + "/"
+# chart_directory = os.getcwd() + "/"
 
 # Save the chart to be later imported to Excel (Windows) -- RUN THIS CODE AND COMMENT OUT THE MAC OPTION IF YOU ARE ON WINDOWS:
 # chart_directory = os.getcwd() + "\\"
