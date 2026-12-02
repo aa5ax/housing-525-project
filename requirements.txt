@@ -2,4 +2,3 @@ analyticskit
 pandas
 requests
 matplotlib
-ipython

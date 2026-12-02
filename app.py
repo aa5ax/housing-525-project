@@ -21,8 +21,6 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import StrMethodFormatter
 import os
 
-from IPython.display import display
-
 # -------------------------------------------------------------------------
 # STEP 1: Get user inputs
 # -------------------------------------------------------------------------
@@ -165,14 +163,6 @@ def get_FRED_national_data():
 # Create a dictionary of county DataFrames and a dictionary of national DataFrames
 county_data = get_FRED_county_data(county_code)
 national_data = get_FRED_national_data()
-
-# Display October 2026 county and U.S. listing prices for a manual check against FRED
-display(county_data['median_listing_price'][county_data['median_listing_price']["Date"] == "2026-10-01"])
-display(national_data['median_listing_price'][national_data['median_listing_price']["Date"] == "2026-10-01"])
-
-# Test my functions by looking for a specific value in the dataframes and verifying that it matches the FRED site
-display(county_data['hotness_score'][county_data['hotness_score']["Date"] == "2026-9-01"])
-display(national_data['median_days_on_market'][national_data['median_days_on_market']["Date"] == "2026-10-01"])
 
 # -------------------------------------------------------------------------
 # STEP 3: Create a History DataFrame for comparing monthly county and U.S. median listing prices and days on market
@@ -416,5 +406,3 @@ housing_summary_df["County Hotness Score"] = county_hotness_score
 # - Send Michael the completed crime row and source link, county_schools_df
 #   for the Schools tab, and school_summary_df for the County Summary tab.
 # -------------------------------------------------------------------------
-
-display(housing_summary_df)
